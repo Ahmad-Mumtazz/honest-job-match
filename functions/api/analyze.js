@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       signal: AbortSignal.timeout(45000),
     });
     if (r.status === 429) return json({ error: "The site's free AI quota is used up for now. Please try again later." }, 429);
-    if (!r.ok) { console.error('Gemini', r.status, (await r.text()).slice(0, 300)); throw new Error('upstream'); }
+    if (!r.ok) { console.error('Gemini', r.status, (await r.text()).slice(0, 300)); throw new Error(`upstream ${r.status}`); }
     const data = await r.json();
     const out = JSON.parse(data.candidates[0].content.parts.filter(p => !p.thought).map(p => p.text ?? '').join(''));
     const strings = a => (Array.isArray(a) ? a : []).slice(0, 3).map(s => str(s, 300));
@@ -57,6 +57,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json({ results });
   } catch (e) {
     console.error('analyze failed:', e.message);
-    return json({ error: 'The AI did not answer properly. Please try again in a minute.' }, 502);
+    const code = /^upstream \d+$/.test(e.message) ? e.message : e.name === 'TimeoutError' ? 'timeout' : 'bad reply';
+    return json({ error: 'The AI did not answer properly. Please try again in a minute.', code }, 502);
   }
 }
