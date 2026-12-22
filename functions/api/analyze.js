@@ -1,6 +1,7 @@
 // Cloudflare Pages Function: POST /api/analyze. Needs the secret GEMINI_API_KEY.
 const DAILY_LIMIT = 5; // AI checks per visitor per day (approximate, protects the free quota)
 const MAX_JOBS = 4;
+const TIMEOUTS = [12000, 12000, 18000]; // ms per attempt
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 const str = (v, n) => String(v ?? '').slice(0, n);
@@ -38,13 +39,21 @@ export async function onRequestPost({ request, env, waitUntil }) {
     jobs.map((j, i) => `JOB ${i + 1}\n${str(j?.title, 200)} at ${str(j?.company, 100)}\nLocation: ${str(j?.location, 200)}\nSkills found: ${str(j?.skills, 300)}\n${str(j?.desc, 1500)}`).join('\n\n');
 
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL || 'gemini-3.5-flash-lite'}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: RULES }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA } }),
-      signal: AbortSignal.timeout(45000),
-    });
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL || 'gemini-3.5-flash-lite'}:generateContent`;
+    const payload = JSON.stringify({ systemInstruction: { parts: [{ text: RULES }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA } });
+    // The free tier sometimes stalls or returns a 5xx, so try up to 3 times.
+    let r;
+    for (let n = 0; n < TIMEOUTS.length; n++) {
+      const last = n === TIMEOUTS.length - 1;
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+          body: payload, signal: AbortSignal.timeout(TIMEOUTS[n]) });
+        r = new Response(await res.text(), { status: res.status });
+        if (r.status < 500 || last) break;
+      } catch (e) { if (last) throw e; }
+      await new Promise(done => setTimeout(done, 700 * (n + 1)));
+    }
     if (r.status === 429) return json({ error: "The site's free AI quota is used up for now. Please try again later." }, 429);
     if (!r.ok) { console.error('Gemini', r.status, (await r.text()).slice(0, 300)); throw new Error(`upstream ${r.status}`); }
     const data = await r.json();
