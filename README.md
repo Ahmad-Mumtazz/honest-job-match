@@ -1,24 +1,22 @@
 # Honest Job Match
 
-Shows which of today's remote jobs suit your CV, and why you might get rejected.
+Shows people the remote jobs that fit their CV, why they might be turned down, and keeps their applications in one place.
 
-- `scripts/collect.mjs` collects jobs from Remotive, Remote OK and Jobicy into `public/jobs.json`
-- `.github/workflows/daily.yml` runs it every day on GitHub Actions and commits the result
-- `public/` is the website; matching and PDF reading run in the visitor's browser, and `map.js` draws the 3D job map
-- `functions/api/analyze.js` asks Gemini for feedback (5 checks per visitor per day, approximate)
+- `public/` the website: `index.html` (front page), `app.html` (accounts, matches, applications, profile), `match.js` (the matching rules), `crystal.js` (3D)
+- `functions/api/` the server: accounts, applications, AI feedback, cover letters and job emails
+- `scripts/collect.mjs` collects jobs every day through GitHub Actions
+- `scripts/dev.mjs` runs everything on your computer: `node scripts/dev.mjs`
+- `scripts/test.mjs` checks accounts, privacy, limits, emails and matching: `node scripts/test.mjs`
 
-## Run locally
-Create `.dev.vars` containing `GEMINI_API_KEY=your-key` (git ignores it), then run `node scripts/dev.mjs` and open http://localhost:8788.
+## Cloudflare Pages settings
 
-## Go live (free)
-1. **Gemini key:** create one at https://aistudio.google.com/apikey. Leave billing off to stay on the free tier.
-2. **GitHub:** create an empty **public** repository and push this folder to its `main` branch.
-3. **Cloudflare:** in the dashboard, create a **Pages** project (not a Worker) connected to that repository. Framework preset: None. Build command: empty. Output directory: `public`.
-4. **Secret:** in the Pages project's settings, add a secret variable `GEMINI_API_KEY`, then redeploy.
-5. **Daily run:** in GitHub, open Actions > "Collect jobs daily" > Run workflow, to check it works. After that it runs daily, and each update redeploys the site.
+| Name | Kind | What it is |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Secret | Google AI key |
+| `DB` | D1 binding | An empty D1 database. Tables are made automatically |
+| `MAILER_URL` | Text | Web app address of the Gmail script |
+| `MAILER_KEY` | Secret | Key of the Gmail script. The same key protects `/api/hourly` |
 
-Never put the key in a file that you push.
+Without `DB` and the mailer, the CV check still works and accounts are switched off.
 
-To show the contact link, set `CONTACT` in `public/index.html`. To change the AI model, set a `GEMINI_MODEL` variable in Cloudflare.
-
-Keep the source names and direct links: the job sites require them.
+Jobs come from Himalayas, Jobicy, Remote OK and Remotive, and every job links to its original page.

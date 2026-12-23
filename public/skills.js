@@ -11,6 +11,9 @@ SEO:Google Ads|ppc|paid search:Social Media:Content Writing|content writer|copyw
 Sales:Lead Generation:Cold Calling|outbound:Account Management|account manager:Business Development:Customer Support|customer service:Customer Success:Zendesk
 Project Management|project manager:Product Management|product manager:Agile|scrum:Jira:Notion:Operations:Data Entry:Virtual Assistant:Administrative|administration
 Accounting|accountant:Bookkeeping|bookkeeper:QuickBooks:Payroll:Financial Analysis|financial analyst|financial modeling:Recruiting|recruiter|talent acquisition:=HR|human resources:Legal|paralegal|attorney:Compliance
+Tax|taxation:Auditing|audit:Xero:SAP:Microsoft Office|ms office:Scheduling|calendar management:Invoicing|accounts payable|accounts receivable
+AutoCAD:Revit:SolidWorks:Construction:Structural Design|structural engineering:Procurement:Supply Chain|logistics:Quality Control
+Canva:Community Management|community manager:Copy Editing|proofreading|proofreader:Klaviyo|mailchimp:Amazon|amazon fba:E-commerce|ecommerce:Etsy:Chatbots|live chat:Slack
 Teaching|teacher|tutor|tutoring:Translation|translator:Healthcare|clinical:Nursing|nurse:English:Spanish:German:French:Arabic:Portuguese`;
 
 const esc = s => (s.includes('\\') ? s : s.replace(/[.+*?^$()[\]{}]/g, '\\$&'));

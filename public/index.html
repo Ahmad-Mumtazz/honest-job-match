@@ -4,389 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Honest Job Match: remote jobs worth applying to</title>
-<meta name="description" content="Compare your CV with current remote jobs and see what could get you rejected before you apply. Free, no signup.">
-<meta name="theme-color" content="#2e2347">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23382c54'/><path d='M6 6h14v14H6z' fill='none' stroke='%23cdb8f2' stroke-width='2'/><path d='M12 12h14v14H12z' fill='none' stroke='%23cdb8f2' stroke-width='2'/><path d='M12 12h8v8h-8z' fill='%23cdb8f2'/></svg>">
+<meta name="description" content="See which remote jobs fit your CV, why you might be turned down, and keep every application in one place. Free.">
+<meta name="theme-color" content="#170f24">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M13 2 21 9v19H7V9z' fill='%23cdb8f2'/><path d='M13 2v26H7V9z' fill='%238f74c8'/><path d='m21 13 6 4v11h-6z' fill='%23ffb3c4'/></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:dark;--bg:#392c55;--deep:#2e2347;--up:#463767;--up2:#54427b;--line:#5f4e84;--edge:#9a89be;--text:#f7f4fc;--dim:#cec3e3;--lilac:#cdb8f2;--ink:#20162f;--warn:#ffc0b0;--warnbg:#5a3152}
-*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 Onest,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-.wrap{max-width:1120px;margin:auto;padding:0 24px}
-h1,h2,h3{font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.02em}
-h1,.step h2{font-size:clamp(2.2rem,4.5vw,3.5rem);line-height:1.08;letter-spacing:-.035em}h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.18}h3{font-size:1.125rem;line-height:1.35;letter-spacing:-.01em}
-p{margin:8px 0}a{color:var(--lilac);text-underline-offset:4px}.dim{color:var(--dim)}.small{font-size:.875rem}
-:focus-visible{outline:2px solid var(--lilac);outline-offset:3px;border-radius:4px}
-header{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid #4a3b6b}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;color:inherit;text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:28px;align-items:center;white-space:nowrap}nav a:not(.btn){color:var(--dim);text-decoration:none}nav a:not(.btn):hover{color:var(--text)}
-button,.btn{display:inline-block;font:500 1rem/1.25 Onest,"Segoe UI",system-ui,sans-serif;padding:12px 20px;border-radius:8px;border:1px solid var(--lilac);background:var(--lilac);color:var(--ink);cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
-button:hover,.btn:hover{background:#dfd0fa;border-color:#dfd0fa}button.alt,.btn.alt{background:none;color:var(--text);border-color:var(--edge)}button.alt:hover,.btn.alt:hover{border-color:var(--lilac)}
-button:disabled{opacity:.65;cursor:wait}nav .btn{padding:9px 16px;font-size:.94rem}
-
-.hero{background:radial-gradient(ellipse at 72% 45%,#4a3a6d,var(--deep) 62%);padding:36px 0 44px}.warn{color:var(--warn)}.warn b{font-weight:500}.hero .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center}
-.stage3d{min-width:0}.map{position:relative}.map canvas{display:block;width:100%;height:min(64vh,580px);min-height:380px;cursor:grab;touch-action:pan-y;border-radius:14px}.map canvas:active{cursor:grabbing}
-#you{background:radial-gradient(circle at 50% 50%,#54427b,var(--deep) 72%);border-radius:14px;margin:24px 0 10px}#you canvas{height:min(72vh,640px)}
-.tip{position:absolute;pointer-events:none;background:#f7f4fc;color:var(--ink);font-size:.875rem;line-height:1.35;padding:8px 12px;border-radius:8px;max-width:240px;transform:translate(-50%,calc(-100% - 14px));z-index:1}
-.pick{position:absolute;left:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:var(--up2);border:1px solid #7d69a8;border-radius:12px;padding:20px;box-shadow:0 20px 40px -14px #150d25cc}.pick .row{margin-top:14px}.pick button,.pick .btn{padding:9px 14px;font-size:.94rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.chips button{font-size:.875rem;padding:6px 12px;background:none;color:var(--dim);border-color:var(--line)}.chips button:hover{border-color:var(--lilac);color:var(--text)}.chips [aria-pressed=true]{background:var(--lilac);color:var(--ink);border-color:var(--lilac)}.hint{text-align:center}
-.up{display:flex;flex-wrap:wrap;gap:14px;align-items:center}form.over{border-color:var(--lilac)}
-.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;margin-top:28px}
-.lead{font-size:1.175rem;color:var(--dim);margin:22px 0 30px;max-width:46ch}.row{display:flex;flex-wrap:wrap;gap:12px}
-.demo{position:relative;padding:0 0 0 90px}.demo img{position:absolute;right:0;top:0;width:78%;height:100%;object-fit:cover;border-radius:14px;filter:saturate(.8)}
-.verdict{position:relative;margin:44px 70px 44px -90px;max-width:390px;background:var(--up2);border:1px solid #7d69a8;border-radius:14px;padding:26px;box-shadow:0 24px 50px -16px #150d25b3}
-.score{font-size:2.25rem;font-weight:500;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-.bar{height:4px;border-radius:2px;background:var(--line);margin:10px 0 4px}.bar i{display:block;height:100%;border-radius:2px;background:var(--lilac)}
-.box{margin-top:18px}.box b{font-weight:500}.box ul{margin:4px 0 0;padding-left:18px;color:var(--dim)}.box div{color:var(--dim)}
-.box.bad{background:var(--warnbg);border-radius:8px;padding:14px 18px}.box.bad b{color:var(--warn)}.box.bad ul{color:var(--text)}
-.box+button{margin-top:18px;padding:9px 16px;font-size:.94rem}
-
-main{overflow-x:clip}section.wrap{padding-top:104px}
-#check{padding-top:96px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
-form{display:grid;gap:20px;grid-template-columns:1fr 1fr;background:var(--up);border:1px solid var(--line);border-radius:14px;padding:32px}.full{grid-column:1/-1}
-label{font-weight:500;font-size:.94rem}
-input,textarea{display:block;width:100%;margin-top:7px;padding:11px 13px;font:400 1rem/1.5 Onest,"Segoe UI",sans-serif;color:var(--text);background:var(--deep);border:1px solid var(--edge);border-radius:8px}
-input:focus,textarea:focus{outline:2px solid var(--lilac);outline-offset:0;border-color:var(--lilac)}
-textarea{min-height:190px;resize:vertical}::placeholder{color:#b3a6cd;opacity:1}
-#aibar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:var(--up);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:26px 0}#aibar p{margin:0}
-#list{margin-top:26px}#msg{color:var(--warn)}#msg:empty{display:none}
-.job{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:32px;padding:28px 0;border-top:1px solid var(--line)}
-.job:has(.score){background:var(--up);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:16px}.job:has(.score)+.job:not(:has(.score)){border-top:0}
-.stub{display:flex;flex-direction:column;gap:10px}.stub .btn{text-align:center;padding:10px 14px;font-size:.94rem}.stub .small{text-align:center;color:var(--dim)}.stub .mark{text-align:left;margin-bottom:8px}.stub .mark .small{text-align:left}
-.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0;font-size:.875rem}.tags b{font-weight:500;margin-right:6px}
-.tags span{padding:2px 10px;border-radius:5px;background:var(--up2)}.tags.miss span{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
-.intro{max-width:60ch}.scroll{overflow-x:auto;margin-top:28px}
-.grid th{text-align:left;font-weight:500;color:var(--dim);font-size:.875rem;padding:0 24px 12px 0;border-bottom:1px solid var(--edge)}.grid td{padding:16px 24px 16px 0;text-align:left;vertical-align:top}.grid td:first-child{font-weight:500;color:var(--text);white-space:nowrap}
-.auto{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:64px;align-items:start;margin-top:36px}
-.auto ol{list-style:none;counter-reset:n;padding:0;margin:0}.auto li{counter-increment:n;position:relative;padding:0 0 28px 60px}.auto li::before{content:counter(n);position:absolute;left:0;top:-4px;width:36px;height:36px;border-radius:50%;background:var(--up2);display:grid;place-items:center;font-weight:500}.auto li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:12px;width:2px;background:var(--line)}.auto li p{color:var(--dim);margin:4px 0 0}
-.auto aside,.biz{background:var(--up);border:1px solid var(--line);border-radius:14px;padding:28px}.auto aside tr:last-child td{border:0;padding-bottom:0}
-.biz{display:flex;gap:40px;justify-content:space-between;align-items:center}.biz p{max-width:60ch}.biz .btn{flex:none}
-.faq{margin-top:24px;max-width:820px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:18px 0;font-weight:500;font-size:1.06rem}details p{color:var(--dim);margin:0 0 20px;max-width:68ch}
-.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:32px}.foot b{color:var(--text);font-weight:500}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:13px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;color:var(--dim)}
-footer{margin-top:112px;padding:32px 0;background:var(--deep);border-top:1px solid #4a3b6b}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.wall{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:18px;margin:36px 0 56px;align-items:center;perspective:1300px}.wall img{width:100%;height:300px;object-fit:cover;border-radius:12px;display:block;filter:saturate(.85)}.wall img:nth-child(2){height:360px}
-/* 3D scroll: CSS drives it straight from the scroll position, so there is no lag. Unsupported browsers show the flat page. */
-@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-.demo{perspective:1300px;transform-style:preserve-3d}
-.demo img,.verdict{animation:photo linear both;animation-timeline:view();animation-range:cover 0% cover 100%}.verdict{animation-name:card}
-@keyframes photo{from{transform:translateZ(-170px) rotateY(-32deg) rotateX(8deg)}to{transform:translate3d(90px,110px,-520px) rotateY(34deg) rotateX(24deg)}}
-@keyframes card{from{transform:translateZ(70px) rotateY(-22deg) rotateX(7deg)}to{transform:translate3d(-40px,-90px,260px) rotateY(30deg) rotateX(16deg)}}
-#form,.scroll,.auto aside,.biz,.job,.faq{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 95%;transform-origin:50% 100%}
-@keyframes rise{from{transform:perspective(1100px) translate3d(0,90px,-260px) rotateX(-42deg);opacity:.25}to{transform:none;opacity:1}}
-.auto li{animation:swing linear both;animation-timeline:view();animation-range:entry 0% cover 30%;transform-origin:0 50%}
-@keyframes swing{from{transform:perspective(900px) rotateY(-55deg);opacity:.2}to{transform:none;opacity:1}}
-.wall img{animation:left linear both;animation-timeline:view();animation-range:cover 0% cover 100%}.wall img:nth-child(2){animation-name:mid}.wall img:nth-child(3){animation-name:right}
-@keyframes left{from{transform:translateZ(-260px) rotateY(75deg)}50%{transform:translateZ(0) rotateY(24deg)}to{transform:translateZ(60px) rotateY(-12deg)}}
-@keyframes mid{from{transform:translateZ(-520px) rotateX(-30deg)}50%{transform:none}to{transform:translateZ(120px) rotateX(20deg)}}
-@keyframes right{from{transform:translateZ(-260px) rotateY(-75deg)}50%{transform:translateZ(0) rotateY(-24deg)}to{transform:translateZ(60px) rotateY(12deg)}}
-}}
-@media(max-width:860px){.hero{padding:44px 0 52px}.hero .wrap,#check,.auto,.get{grid-template-columns:minmax(0,1fr);gap:36px}.demo{padding:0}.demo img{width:100%}.verdict{margin:28px 20px;max-width:none}section.wrap{padding-top:76px}#check{padding-top:64px}nav a:not(.btn){display:none}.biz{flex-direction:column;align-items:flex-start;gap:20px}.foot{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.wrap{padding:0 18px}form{grid-template-columns:minmax(0,1fr);padding:22px}#aibar,.job{grid-template-columns:minmax(0,1fr);gap:18px}.job:has(.score){padding:22px}
-.wall{gap:8px;margin:28px 0 40px}.wall img{height:150px}.wall img:nth-child(2){height:190px}.grid thead{display:none}.grid tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.grid td{display:block;padding:0;border:0}.grid td:last-child{font-size:.875rem;margin-top:4px}}
-</style>
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/jobs.json" as="fetch" crossorigin="anonymous">
 </head>
-<body>
-<header><div class="wrap">
-  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2h15v15H2zM9 9h15v15H9z" fill="none" stroke="#cdb8f2" stroke-width="2"/><path d="M9 9h8v8H9z" fill="#cdb8f2"/></svg>Honest Job Match</a>
-  <nav><a href="#get">What you get</a><a href="#automation">Automation</a><a href="#faq">Questions</a><a class="btn" href="#check">Check my CV</a></nav>
-</div></header>
+<body class="home">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="head" id="head"><a class="brand home" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 2 21 9v19H7V9z" fill="#cdb8f2"/><path d="M13 2v26H7V9z" fill="#8f74c8"/><path d="m21 13 6 4v11h-6z" fill="#ffb3c4"/></svg><span>Honest Job Match</span></a><nav><a class="hide" href="#how">How it works</a><a class="hide" href="#questions">Questions</a><a class="ghost" href="/app" id="login">Log in</a></nav></header>
 <main id="top">
-<div class="hero"><div class="wrap">
-  <div>
-    <h1>Know where you stand before you apply</h1>
-    <p class="lead">Every dot is a real remote job, <span id="count">hundreds</span> right now. Add your CV and see how close you are to each one, what could get you rejected, and what to fix first.</p>
-    <div class="row"><a class="btn" href="#check">Check my CV</a><a class="btn alt" href="#automation">See the automation</a></div>
-    <p class="small dim" style="margin-top:20px">Free, with no signup. Your CV isn't saved by this site.</p>
-  </div>
-  <div class="stage3d"><div class="map" id="globe"><canvas tabindex="0" role="img" aria-label="Interactive 3D map of current remote jobs, grouped by field. Use the arrow keys to turn it."></canvas><div class="tip" hidden></div><div class="pick" hidden></div></div>
-    <div class="chips" id="chips"></div>
-    <p class="small dim hint">Drag to spin it, choose a field, or select a dot to see the job.</p>
-  </div>
-</div></div>
+<section id="tour"><div id="pin">
+<div class="say on"><h1>Only the remote jobs that fit you</h1><p>Add your CV and see which jobs are worth your time, and why the others might turn you down.</p><div class="row"><a class="go" href="#check">Check my CV</a><a class="ghost" href="/app#signup">Create free account</a></div></div>
+<div class="say"><h2><span id="count">Over a thousand</span> remote jobs, updated every day</h2><p>Every crystal here is a real job, grouped by profession. The newest ones grow tallest.</p></div>
+<div class="say"><h2>Your CV brings the right ones forward</h2><p>Jobs in other professions, or that don't hire in your country, step back. If nothing fits today, we say so.</p></div>
+<div class="say"><h2>Know why they might say no</h2><div class="glass"><p class="small dim">Example: Frontend developer</p><h4>What your CV supports</h4><ul class="yes"><li>React and JavaScript</li><li>Real client projects</li></ul><h4>Why they may say no</h4><ul class="no"><li>TypeScript is required, and your CV doesn't mention it</li></ul></div></div>
+<div class="say"><h2>Then keep track of every application</h2><p>Save jobs, write a cover letter for each one, and get an email when something new fits.</p><div class="row"><a class="go" href="#check">Check my CV</a></div></div>
+<div id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div></section>
 
-<section id="check" class="wrap">
-  <div><h2>Check your CV</h2><p class="dim">Paste your CV and the role you want. You'll see your closest jobs straight away.</p><p class="dim">Matching happens in your browser. Your CV leaves your device only if you ask for AI feedback.</p></div>
-  <form id="form">
-    <label>Job you want<input id="role" required maxlength="100" placeholder="e.g. Frontend developer"></label>
-    <label>Country (optional)<input id="place" maxlength="60" autocomplete="country-name" placeholder="Where you live"></label>
-    <div class="full up"><button type="button" class="alt" id="pickfile">Upload CV (PDF)</button><span class="small dim" id="filemsg" role="status">or paste the text below. The file stays on your device.</span><input type="file" id="file" accept=".pdf,.txt,application/pdf,text/plain" hidden></div>
-    <label class="full">Your CV or skills<textarea id="cv" required minlength="40" maxlength="20000" placeholder="Paste the text of your CV, or list your skills and experience"></textarea></label>
-    <div class="full row"><button>Find my matches</button><button type="button" class="alt" id="sample">Try a sample CV</button></div>
-  </form>
-</section>
+<section class="wrap" id="check"><div><h2>Check your CV</h2><p class="dim">No account needed. Matching happens in your browser, so your CV stays on your device unless you ask for AI feedback.</p><form class="stack" id="form"></form></div><div id="results"><div id="open"><p id="hint">Every crystal is a job. Taller means newer.</p></div><div id="list" aria-live="polite"></div></div></section>
 
-<section id="results" class="wrap" hidden aria-live="polite">
-  <h2 id="heading"></h2>
-  <p id="intro" class="dim"></p>
-  <div class="map" id="you"><canvas tabindex="0" role="img" aria-label="3D map with you at the centre. Closer jobs fit your CV better. The same jobs are listed below."></canvas><div class="tip" hidden></div><div class="pick" hidden></div></div>
-  <p class="small dim">Closer to you means a closer fit. Drag to look around, or select a dot to see the job.</p>
-  <div id="aibar">
-    <button id="ai">Get honest feedback on the top 4</button>
-    <p class="small dim">This sends your CV text to Google Gemini, whose free tier may use it to improve Google's products. Emails, links and phone numbers are removed first, but please delete your name and address yourself.</p>
-  </div>
-  <p id="msg" role="status"></p>
-  <div id="list"></div>
-</section>
+<section class="wrap" id="how"><div class="slab"><h2>How it works</h2><div class="steps">
+<div><h3>Collect</h3><p class="dim">Every day, new jobs come in from four boards with public feeds. Duplicates and old listings are removed.</p></div>
+<div><h3>Match</h3><p class="dim">Your profession comes first, then your skills, level and country. A shared word like "engineer" is not enough.</p></div>
+<div><h3>Be honest</h3><p class="dim">Google Gemini compares your CV with a job when you ask. It is told never to invent experience.</p></div>
+<div><h3>Write</h3><p class="dim">Get a cover letter for one job, based only on what is in your CV. Edit it before you send it.</p></div>
+<div><h3>Track</h3><p class="dim">Move each job from saved to applied, interview and offer, with notes and a follow-up reminder.</p></div>
+<div><h3>Stay up to date</h3><p class="dim">Turn on job emails and hear about new matches, at most once a day. Stop them with one click.</p></div></div><p class="small dim" id="updated" style="margin-top:26px"></p></div></section>
 
-<section id="get" class="wrap">
-  <h2>What you get</h2>
-  <div class="get">
-  <div class="demo">
-    <img src="https://images.unsplash.com/photo-1631557777232-a2632ae3c67d?auto=format&amp;fit=crop&amp;w=900&amp;h=900&amp;q=70" alt="A laptop, papers and a pen on a wooden desk">
-    <div class="verdict"><div class="small dim">Example result</div><h3 style="margin:4px 0 12px">Frontend Developer</h3><div class="score">72%</div><div class="bar"><i style="width:72%"></i></div>
-      <div class="box"><b>You have</b><ul><li>React and JavaScript experience</li><li>Real client projects</li></ul></div>
-      <div class="box bad"><b>Why they may reject you</b><ul><li>TypeScript is required, and your CV doesn't mention it</li></ul></div>
-      <div class="box"><b>Do this first</b><div>Add your TypeScript project to your CV, if you have one</div></div></div>
-  </div>
-  <div class="scroll"><table class="grid">
-    <thead><tr><th>Result</th><th>What it tells you</th><th>How it's made</th></tr></thead>
-    <tbody>
-      <tr><td>Closest jobs</td><td>Up to 20 current remote jobs, ranked by fit and placed on a 3D map around you</td><td>Skill and title matching</td></tr>
-      <tr><td>Skill comparison</td><td>Skills in both your CV and the job, and those your CV doesn't mention</td><td>Skill and title matching</td></tr>
-      <tr><td>Match estimate</td><td>A score from 0 to 100 for your top 4 jobs</td><td>AI review</td></tr>
-      <tr><td>Rejection reasons</td><td>Likely objections, such as missing skills, seniority or location</td><td>AI review</td></tr>
-      <tr><td>First fix and pitch</td><td>One practical step, and a short message you can edit and send</td><td>AI review</td></tr>
-    </tbody>
-  </table></div>
-  </div>
-</section>
-
-<section id="automation" class="wrap">
-  <h2>The AI automation behind it</h2>
-  <p class="dim intro">Steps 1 to 4 run once a day with no manual work. Steps 5 and 6 run when you check your CV.</p>
-  <div class="wall">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1583521214690-73421a1829a9?auto=format&amp;fit=crop&amp;w=800&amp;h=660&amp;q=70" alt="Stacks of paper files in an office">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1632152133952-98b268dc4b86?auto=format&amp;fit=crop&amp;w=800&amp;h=660&amp;q=70" alt="A printed page and a pen on a wooden desk">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1681505531034-8d67054e07f6?auto=format&amp;fit=crop&amp;w=800&amp;h=660&amp;q=70" alt="Two people shaking hands over a signed page">
-  </div>
-  <div class="auto">
-    <ol>
-      <li><h3>Collect</h3><p>A scheduled GitHub Actions job starts at about 05:17 UTC and requests new listings from three job boards that offer public feeds.</p></li>
-      <li><h3>Clean</h3><p>Duplicates and listings older than 14 days are removed. If one source is down, the others still update.</p></li>
-      <li><h3>Read</h3><p>Each listing is scanned for <span id="skills">over 100</span> skills across technology, design, marketing, sales, support, finance and operations.</p></li>
-      <li><h3>Publish</h3><p>The new list is saved, and the website updates itself on Cloudflare.</p></li>
-      <li><h3>Match</h3><p>Your browser compares your CV with every listing. Rarer skills count for more, and jobs outside your country or level move down.</p></li>
-      <li><h3>Review with AI</h3><p>If you ask, Google Gemini reviews your top 4 matches. It's instructed never to invent experience, and to say so when the fit is poor.</p></li>
-    </ol>
-    <aside><h3>Last run</h3><p id="updated" class="dim small"></p><table id="log"></table></aside>
-  </div>
-</section>
-
-<section id="business" class="wrap" hidden>
-  <div class="biz"><div><h2>Need an automation like this?</h2><p class="dim">The same setup can collect, sort and review other information your team handles by hand, such as sales leads, customer reviews or support messages.</p></div><a class="btn" id="contact">Get in touch</a></div>
-</section>
-
-<section id="faq" class="wrap">
-  <h2>Questions and answers</h2>
-  <div class="faq">
-    <details open><summary>Is my CV stored?</summary><p>This site doesn't save it. Matching happens in your browser. If you ask for AI feedback, the text is sent to Google Gemini, which handles it under its own terms and may use free-tier text to improve its products.</p></details>
-    <details><summary>How accurate is the match?</summary><p>It's an estimate based on your CV text and the first part of the listing, not your chance of being hired. AI can make mistakes, so read the full listing before you apply.</p></details>
-    <details><summary>Which jobs are included?</summary><p>Remote jobs from Remotive, Remote OK and Jobicy. Technology, sales, marketing and support roles are the most common. Local and on-site jobs aren't covered.</p></details>
-    <details><summary>Can I apply from any country?</summary><p>Not always. Many remote jobs only hire in certain countries. If you add your country, jobs that don't seem to hire there are marked and moved down. Always confirm on the original listing.</p></details>
-    <details><summary>Does it apply for me?</summary><p>No. Each result links to the original job board, where you read the full listing and apply yourself.</p></details>
-    <details><summary>Is there a limit?</summary><p>Job matching is unlimited. AI feedback is limited to about 5 checks per visitor each day, to keep the service free.</p></details>
-  </div>
-</section>
+<section class="wrap" id="questions"><div class="slab faq"><h2>Questions and answers</h2><div>
+<details open><summary>Is my CV stored?</summary><p>Not if you use the site without an account. With an account, your CV is saved so you don't have to add it again. Only you can see it, and deleting your account deletes it.</p></details>
+<details><summary>Who sees my CV when I use AI?</summary><p>The text goes to Google Gemini, without emails, links and phone numbers. Its free version may use the text to improve Google's products. Your name and address are not removed automatically, so delete them if you prefer.</p></details>
+<details><summary>How accurate is the match?</summary><p>It is an estimate from your CV and the listing, not your chance of being hired. AI can make mistakes, so read the full listing before you apply.</p></details>
+<details><summary>Which jobs are included?</summary><p>Remote jobs from Himalayas, Jobicy, Remote OK and Remotive. Local and on-site jobs are not covered.</p></details>
+<details><summary>Does it apply for me?</summary><p>No. Each job links to the original board, where you read the full listing and apply yourself.</p></details>
+<details><summary>What does it cost?</summary><p>Nothing. AI is limited to 5 checks a day without an account, and 15 checks and 10 cover letters with one.</p></details></div></div></section>
 </main>
-<footer class="small dim"><div class="wrap foot">
-  <div><b>Honest Job Match</b><p>Compares your CV with remote jobs and tells you where you stand.</p></div>
-  <div><b>On this page</b><p><a href="#check">Check my CV</a><br><a href="#automation">Automation</a><br><a href="#faq">Questions</a></p></div>
-  <div><b>Job sources</b><p><a href="https://remotive.com">Remotive</a><br><a href="https://remoteok.com">Remote OK</a><br><a href="https://jobicy.com">Jobicy</a></p></div>
-  <div><b>Credits</b><p>Photos from <a href="https://unsplash.com">Unsplash</a><br>AI review by Google Gemini<br>Not affiliated with the job boards</p></div>
-</div></footer>
-
-<script type="module">
-import { SKILLS, findSkills } from './skills.js';
-import { createMap, fieldOf, FIELD_NAMES } from './map.js';
-
-const CONTACT = ''; // e.g. 'mailto:you@example.com' or 'https://wa.me/123456789'. Empty hides the link.
-const SAMPLE = { role: 'Frontend developer', place: 'Pakistan', cv: 'Frontend developer with 2 years of experience building websites for small businesses. Skills: JavaScript, React, HTML, CSS, Tailwind, Git, REST APIs and basic Node.js. Built an online store with Shopify and a booking dashboard in React. Comfortable with Figma and working directly with clients. BSc Computer Science. Fluent English.' };
-const TOP = 4, SHOW = 20;
-const $ = id => document.getElementById(id);
-const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
-const STOP = new Set('a an and the of for in to with at or remote senior junior lead i ii iii full time job work'.split(' '));
-const words = s => [...new Set((s.toLowerCase().replace(/\b(front|back|full)[\s-]?(end|stack)\b/g, '$1$2').replace(/\b(engineer|programmer|dev)\b/g, 'developer').match(/[a-z0-9+#.]+/g) ?? []).map(w => w.replace(/^\.+|\.+$/g, '')).filter(w => w.length > 1 && !STOP.has(w)))];
-
-let data, ranked = [], run = 0;
-
-// Can someone in this country apply? true, false, or null when the listing doesn't say.
-const REGIONS = [
-  [/apac|\basia\b|asia.pacific/, 'pakistan india bangladesh nepal philippines indonesia vietnam malaysia singapore thailand japan china australia sri\u00a0lanka new\u00a0zealand south\u00a0korea'],
-  [/europe|\beu\b|emea/, 'uk united\u00a0kingdom ireland germany france spain portugal italy netherlands belgium poland romania sweden norway denmark finland austria switzerland greece czechia hungary bulgaria ukraine'],
-  [/middle east|emea/, 'uae united\u00a0arab\u00a0emirates saudi\u00a0arabia qatar kuwait bahrain oman jordan egypt israel turkey'],
-  [/africa|emea/, 'nigeria kenya south\u00a0africa ghana egypt morocco ethiopia'],
-  [/latin america|latam|south america/, 'brazil argentina mexico colombia chile peru uruguay'],
-  [/north america|americas/, 'usa canada mexico'],
-];
-function canApply(location, place) {
-  let home = place.trim().toLowerCase(); if (!home) return null;
-  if (/^(us|u\.s\.a?\.?|united states( of america)?|america)$/.test(home)) home = 'usa';
-  if (/^(gb|england|scotland|wales|great britain|united kingdom)$/.test(home)) home = 'uk';
-  const where = location.toLowerCase().replace(/\b(us|united states)\b/g, 'usa').replace(/united kingdom/g, 'uk');
-  if (/not stated/.test(where)) return null;
-  return /worldwide|anywhere|global/.test(where) || where.includes(home) || REGIONS.some(([re, list]) => re.test(where) && list.split(' ').includes(home.replace(/ /g, '\u00a0')));
-}
-
-function rank(role, place, cv) {
-  const junior = /\b(junior|intern(ship)?|entry.level|graduate trainee|fresh graduate)\b/i.test(cv + ' ' + role) && !/\b(senior|lead|principal|staff)\b/i.test(role);
-  const N = data.jobs.length, df = {};
-  data.jobs.forEach(j => j.skills.forEach(s => (df[s] = (df[s] ?? 0) + 1)));
-  const mine = new Set(findSkills(`${role}. ${cv}`)), want = words(role);
-  return data.jobs.map(j => {
-    const inTitle = new Set(findSkills(j.title));
-    const weight = s => Math.log(1 + N / df[s]) * (inTitle.has(s) ? 2 : 1);
-    const sum = a => a.reduce((t, s) => t + weight(s), 0);
-    const have = j.skills.filter(s => mine.has(s)), miss = j.skills.filter(s => !mine.has(s));
-    const byWeight = (a, b) => weight(b) - weight(a);
-    const title = words(j.title);
-    const hit = want.length ? want.filter(w => title.includes(w)).length / want.length : 0;
-    const open = canApply(j.location, place), senior = junior && /\b(senior|sr|staff|lead|principal|head|director|vp|vice president|manager|iii|iv)\b/i.test(j.title);
-    const lang = j.title.match(/\b(Japanese|Korean|German|French|Spanish|Portuguese|Italian|Dutch|Mandarin|Chinese|Cantonese|Arabic|Turkish|Polish|Russian|Hebrew|Thai|Vietnamese|Indonesian|Hindi|Swedish|Danish|Norwegian|Finnish|Czech)\b/i)?.[0], speaks = !lang || new RegExp(lang, 'i').test(cv);
-    const warn = [!speaks && `Asks for ${lang}, which your CV doesn't mention`, open === false && `Lists ${j.location.length > 60 ? 'other locations' : j.location}, not ${place.trim()}`, senior && 'Senior title, and your CV mentions junior level'].filter(Boolean);
-    return { ...j, have: have.sort(byWeight), miss: miss.sort(byWeight), warn, rank: (0.45 * sum(have) / (sum(j.skills) + 4) + 0.55 * hit) * (open === false ? 0.55 : open === null ? 0.95 : 1) * (senior ? 0.8 : 1) * (speaks ? 1 : 0.4) };
-  }).sort((a, b) => b.rank - a.rank);
-}
-
-const box = (cls, label, items) => el('div', { className: `box ${cls}` }, el('b', { textContent: label }), Array.isArray(items) ? el('ul', {}, ...items.map(t => el('li', { textContent: t }))) : el('div', { textContent: items }));
-
-const tags = (cls, label, items) => el('p', { className: `tags ${cls}` }, el('b', { textContent: label }), ...items.map(t => el('span', { textContent: t })));
-
-function card(j) {
-  const days = Math.max(0, Math.floor((Date.now() - Date.parse(j.date)) / 864e5));
-  const f = j.ai, body = [];
-  if (f) {
-    const copy = el('button', { className: 'alt', type: 'button', textContent: 'Copy pitch' });
-    copy.onclick = async () => { try { await navigator.clipboard.writeText(f.pitch); copy.textContent = 'Copied'; } catch { copy.textContent = 'Select the text to copy it'; } };
-    if (f.have.length) body.push(box('yes', 'You have', f.have));
-    if (f.reject.length) body.push(box('bad', 'Why they may reject you', f.reject));
-    body.push(box('', 'Do this first', f.fix), box('', 'Short pitch', f.pitch), copy);
-  } else {
-    if (j.have.length) body.push(tags('', 'In your CV', j.have.slice(0, 6)));
-    if (j.miss.length) body.push(tags('miss', 'Not in your CV', j.miss.slice(0, 5)));
-  }
-  const stub = el('div', { className: 'stub' });
-  if (f) {
-    const fill = el('i'); fill.style.width = `${f.score}%`;
-    stub.append(el('div', { className: 'mark' }, el('div', { className: 'score', textContent: `${f.score}%` }), el('div', { className: 'bar' }, fill), el('div', { className: 'small', textContent: 'AI match estimate' })));
-  }
-  stub.append(el('a', { className: f ? 'btn' : 'btn alt', href: j.url, target: '_blank', rel: 'noopener', textContent: 'View and apply' }), el('div', { className: 'small', textContent: `on ${j.source}` }));
-  if (j.warn?.length && !f) body.push(el('p', { className: 'warn small' }, el('b', { textContent: 'Watch out: ' }), j.warn.join('. ')));
-  return el('article', { className: 'job' }, el('div', { className: 'body' },
-    el('h3', { textContent: j.title }),
-    el('p', { className: 'small dim', textContent: [j.company, j.location, j.salary, days ? `${days} day${days > 1 ? 's' : ''} ago` : 'Today'].filter(Boolean).join(' · ') }),
-    ...body), stub);
-}
-const draw = () => {
-  $('list').replaceChildren(...ranked.map(card));
-};
-
-// Interactive maps: one for exploring, one that places every job around the visitor.
-function mapUi(id) {
-  const root = $(id), tip = root.querySelector('.tip'), pick = root.querySelector('.pick');
-  const map = createMap(root.querySelector('canvas'), {
-    onHover(j, x, y) {
-      tip.hidden = !j; if (!j) return;
-      tip.textContent = `${j.title}, ${j.company}`; tip.style.left = `${Math.min(root.clientWidth - 125, Math.max(125, x))}px`; tip.style.top = `${Math.max(70, y)}px`;
-    },
-    onPick(j) {
-      pick.hidden = !j; tip.hidden = true; if (!j) return;
-      const shut = el('button', { type: 'button', className: 'alt', textContent: 'Close', onclick() { pick.hidden = true; map.clearPick(); } });
-      pick.replaceChildren(el('h3', { textContent: j.title }), el('p', { className: 'small dim', textContent: [j.company, j.location, j.salary].filter(Boolean).join(' · ') }),
-        ...(j.have ? [tags('', 'In your CV', j.have.length ? j.have.slice(0, 5) : ['Nothing yet']), tags('miss', 'Not in your CV', j.miss.slice(0, 4)), ...(j.warn.length ? [el('p', { className: 'warn small', textContent: j.warn.join('. ') })] : [])] : [tags('', 'Skills', j.skills.slice(0, 6))]),
-        el('div', { className: 'row' }, el('a', { className: 'btn', href: j.url, target: '_blank', rel: 'noopener', textContent: `View on ${j.source}` }), shut));
-    },
-  });
-  return map;
-}
-const globe = mapUi('globe'), youMap = mapUi('you');
-function drawChips() {
-  const count = {}; data.jobs.forEach(j => { const f = fieldOf(j.title); count[f] = (count[f] ?? 0) + 1; });
-  $('chips').replaceChildren(...FIELD_NAMES.filter(f => count[f]).map(f => {
-    const b = el('button', { type: 'button', textContent: `${f} ${count[f]}` }); b.setAttribute('aria-pressed', 'false');
-    b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; [...$('chips').children].forEach(c => c.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', on); $('globe').querySelector('.pick').hidden = true; globe.focus(on ? f : null); };
-    return b;
-  }));
-}
-
-// CV files are read in the browser and never uploaded.
-async function readCv(file) {
-  const say = t => { $('filemsg').textContent = t; };
-  if (!file) return;
-  if (file.size > 10e6) return say('That file is over 10 MB. Try a smaller one, or paste the text.');
-  say('Reading your file…');
-  try {
-    let text;
-    if (/\.txt$/i.test(file.name)) text = await file.text();
-    else {
-      const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/', pdf = await import(`${base}pdf.min.mjs`);
-      pdf.GlobalWorkerOptions.workerSrc = `${base}pdf.worker.min.mjs`;
-      const doc = await pdf.getDocument({ data: await file.arrayBuffer() }).promise, pages = [];
-      for (let i = 1; i <= Math.min(doc.numPages, 10); i++) pages.push((await (await doc.getPage(i)).getTextContent()).items.map(t => t.str + (t.hasEOL ? '\n' : '')).join(''));
-      text = pages.join('\n');
-    }
-    text = text.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
-    if (text.length < 40) return say('No text found. If it is a scanned image, paste the text instead.');
-    $('cv').value = text.slice(0, 20000); say('CV read. Check the text below, add the job you want, then find your matches.');
-    if (!$('role').value) $('role').focus({ preventScroll: true });
-  } catch { say('That file could not be read. Please paste the text instead.'); }
-}
-$('pickfile').onclick = () => $('file').click();
-$('file').onchange = e => { readCv(e.target.files[0]); e.target.value = ''; };
-$('form').ondragover = e => { e.preventDefault(); $('form').classList.add('over'); };
-$('form').ondragleave = () => $('form').classList.remove('over');
-$('form').ondrop = e => { e.preventDefault(); $('form').classList.remove('over'); readCv(e.dataTransfer.files[0]); };
-
-$('form').onsubmit = e => {
-  e.preventDefault();
-  if (!data) return;
-  run++;
-  const all = rank($('role').value, $('place').value, $('cv').value);
-  ranked = all.filter(j => j.rank > 0.18).slice(0, SHOW);
-  const best = Math.max(.35, all[0].rank);
-  youMap.setJobs(all); youMap.setMatches(new Map(all.map((j, i) => [j.id, { place: i < ranked.length ? i : i + SHOW, fit: Math.min(1, j.rank / best) }])));
-  $('you').querySelector('.pick').hidden = true;
-  $('results').hidden = false; $('msg').textContent = ''; $('ai').disabled = false; $('ai').textContent = `Get honest feedback on the top ${Math.min(TOP, ranked.length)}`;
-  $('aibar').hidden = !ranked.length;
-  $('heading').textContent = ranked.length ? `Your ${ranked.length} closest jobs` : 'No good matches today';
-  $('intro').textContent = ranked.length ? 'Sorted by job title, skills, location and level. Jobs that may not hire in your country are moved down.' : 'Try a broader job title or add more skills. New jobs arrive every day.';
-  draw();
-  $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-};
-$('sample').onclick = () => { for (const k in SAMPLE) $(k).value = SAMPLE[k]; $('form').requestSubmit(); };
-
-$('ai').onclick = async () => {
-  const mine = run, top = ranked.slice(0, TOP);
-  const cv = $('cv').value.replace(/\S+@\S+/g, '').replace(/(https?:\/\/|www\.)\S+|\b[\w-]+(\.[\w-]+)*\.(com|info|io|app|org|dev|me|co|pk)\b\S*/gi, '').replace(/\+?\(?\d[\d\s().-]{7,}\d/g, m => (m.replace(/\D/g, '').length >= 9 && !/^(19|20)\d\d\s*-\s*(19|20)\d\d$/.test(m) ? '' : m)).slice(0, 6000);
-  $('ai').disabled = true; $('ai').textContent = 'Reading your CV…'; $('msg').textContent = '';
-  try {
-    const r = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: $('role').value, place: $('place').value, cv, jobs: top.map(j => ({ title: j.title, company: j.company, location: j.location, skills: j.skills.join(', '), desc: j.desc })) }) });
-    const out = await r.json().catch(() => ({}));
-    if (mine !== run) return;
-    if (!r.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
-    out.results.forEach(o => { top[o.n - 1].ai = o; });
-    ranked = [...top.sort((a, b) => (b.ai?.score ?? -1) - (a.ai?.score ?? -1)), ...ranked.slice(TOP)];
-    draw(); $('aibar').hidden = true;
-  } catch (e) {
-    if (mine !== run) return;
-    $('msg').textContent = e instanceof TypeError ? 'Could not connect. Check your internet and try again.' : e.message;
-    $('ai').disabled = false; $('ai').textContent = 'Try again';
-  }
-};
-
-$('skills').textContent = SKILLS.length;
-if (CONTACT) { $('business').hidden = false; $('contact').href = CONTACT; }
-try {
-  const r = await fetch('./jobs.json'); if (!r.ok) throw 0;
-  data = await r.json();
-  $('count').textContent = data.jobs.length; globe.setJobs(data.jobs); drawChips();
-  $('updated').textContent = `Last updated ${new Date(data.updated).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}. ${data.added} new jobs added.`;
-  $('log').replaceChildren(...data.log.map(l => el('tr', {}, el('td', { textContent: l.source }), el('td', { textContent: l.ok ? `${l.found} jobs found` : 'Unavailable on the last run' }))));
-} catch { $('updated').textContent = 'The job list could not be loaded. Please refresh the page.'; }
-</script>
+<footer class="end"><div class="wrap"><div><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 2 21 9v19H7V9z" fill="#cdb8f2"/><path d="M13 2v26H7V9z" fill="#8f74c8"/><path d="m21 13 6 4v11h-6z" fill="#ffb3c4"/></svg>Honest Job Match</span><span class="small dim">Not affiliated with the job boards.</span></div><div><b>Jobs from</b><a href="https://himalayas.app">Himalayas</a><a href="https://jobicy.com">Jobicy</a><a href="https://remoteok.com">Remote OK</a><a href="https://remotive.com">Remotive</a></div><div><b>Your account</b><a href="/app">Log in</a><a href="/app#signup">Create free account</a></div></div></footer>
+<script type="module" src="/home.js"></script>
 </body>
 </html>
